@@ -1,0 +1,19 @@
+apiVersion: apps/v1 #Cuando se trata de un deploymente la etiqueta cambia a apps/v1 (Tener en cuenta)
+kind: Deployment #Especificación del servicio
+metadata: 
+  name: my-deployment #Nombre que aparecerá en el clúster
+spec:
+  replicas: 2 #Número de réplicas que se crearán
+  selector: #El selector es el match de cada etiqueta por eso siempre están nombradas igual en este caso
+    matchLabels:
+      app: my-app
+  template:
+    metadata:
+      labels:
+        app: my-app
+    spec:
+    containers:
+        - name: my-container
+          image: nginx:1.25
+          ports:
+            - containerPort: 80

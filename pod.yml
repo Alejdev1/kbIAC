@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod #tipo de servicio
+metadata:
+  name: nginx  ##Nombre del servicio
+spec:  #specificaciones
+  containers: #contenedores cada uno con su nombre y la imagen y el puerto donde van a correr
+  - name: nginx
+    image: nginx:1.14.2
+    ports:
+    - containerPort: 8080
+    #Aqui también podemos declarar los recursos de CPU y RAM que va a usar este container
+    resources:
+          limits:
+            memory: 200Mi
+          requests:
+            cpu: 100m
+            memory: 200Mi
+    #Así nos aseguramos de que el límite usado por cada réplica van a ser estos (Normalmente es bastante más amplio)
+    
